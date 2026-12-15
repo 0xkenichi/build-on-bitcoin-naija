@@ -1,6 +1,8 @@
 # Build on Bitcoin, Naija
 
+<!-- CI badge hidden until GitHub Actions can run on this account again:
 [![tests](https://github.com/0xkenichi/build-on-bitcoin-naija/actions/workflows/test.yml/badge.svg)](https://github.com/0xkenichi/build-on-bitcoin-naija/actions/workflows/test.yml)
+-->
 
 A free, open course for Nigerian web developers: add Bitcoin and Lightning payments to real apps. Each module has a written guide and working code you can run without spending real money. Short videos follow.
 
