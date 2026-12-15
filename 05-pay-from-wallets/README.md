@@ -61,4 +61,4 @@ For WebLN, install the Alby browser extension, connect it to a faucet test walle
 2. Add a "Pay with Lightning address" option for buyers whose wallet only supports LNURL.
 3. Make a receive-only connection in a real wallet and confirm the kit accepts it, then try one with "send" and confirm it refuses.
 
-**Next:** module 6, shipping safely: payment states, refunds and testing before mainnet.
+**Next:** [Module 6: shipping safely](../06-shipping-safely/): payment states, refunds and testing before mainnet.

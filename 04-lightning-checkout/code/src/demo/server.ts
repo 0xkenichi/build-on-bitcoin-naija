@@ -6,7 +6,7 @@ import { extname, join, normalize, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { NWCClient } from "@getalby/sdk/nwc";
-import { Checkout, OrderStore, RateService, backendFromEnv, checkoutRoutes, NwcBackend } from "../kit/index.ts";
+import { Checkout, OrderStore, RateService, backendFromEnv, checkoutRoutes, NwcBackend, ordersFileFromEnv } from "../kit/index.ts";
 import type { CatalogItem } from "../kit/index.ts";
 import { loadEnv } from "../../scripts/env.ts";
 import { ensureDemoEnv } from "../../scripts/faucet.ts";
@@ -35,7 +35,7 @@ const checkout = new Checkout({
   backend,
   catalog,
   shopName,
-  store: new OrderStore("data/orders.json"),
+  store: new OrderStore(ordersFileFromEnv()),
   invoiceExpirySeconds: Number(process.env.INVOICE_EXPIRY_SECONDS ?? 600),
   // Fallback if every rate API is down. Update when you deploy.
   rates: new RateService({ fallback: { nairaPerBtc: 85_000_000, asOf: "19 Nov 2026" } }),

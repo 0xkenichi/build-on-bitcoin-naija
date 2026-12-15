@@ -1,8 +1,11 @@
 // Naija Checkout: public entry point.
 export { Checkout, CheckoutError, MemoryStore, priceCart, verifyPreimage } from "./checkout.ts";
 export type { Store } from "./checkout.ts";
-export { OrderStore } from "./store-file.ts";
-export { paymentHashFromBolt11 } from "./bolt11.ts";
+export { OrderStore, ordersFileFromEnv } from "./store-file.ts";
+export { paymentHashFromBolt11, decodeBolt11 } from "./bolt11.ts";
+export { preflight, MANUAL_CHECKS } from "./preflight.ts";
+export type { CheckResult } from "./preflight.ts";
+export { checkRefundInvoice, satsPromisedBack, RefundError, MIN_REFUND_INVOICE_SECONDS } from "./refunds.ts";
 export { RateService, nairaToSats, formatNaira } from "./rates.ts";
 export { checkoutRoutes, RateLimiter } from "./http.ts";
 export { NwcBackend } from "./backends/nwc.ts";

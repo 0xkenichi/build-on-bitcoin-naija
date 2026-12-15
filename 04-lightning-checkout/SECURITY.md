@@ -28,10 +28,17 @@
 | 13 | Path traversal on the demo's static file server | Paths are normalised and must stay inside `public/`; only listed file types are served | `server.ts` | manual |
 | 14 | Demo payment button left on in production | Off unless `DEMO_MODE=1` and a test buyer wallet are both set; only pays pending orders this server created | `server.ts` | manual |
 
-"✓" means covered by `npm run selftest` (16 offline tests) or `npm run e2e`.
+| 15 | Buyer pays and closes the tab, or money arrives just after expiry; the vendor never learns they were paid | `reconcile()` re-asks the wallet about pending orders and orders expired in the last 48 h; late payments are flagged `paidAfterExpiry` | `checkout.ts`, `npm run reconcile` | ✓ |
+| 16 | Refunding gives the server spend rights, or the same order is refunded twice | The server never pays: the vendor pays the buyer's invoice from their own wallet. The kit checks network, amount, expiry and duplicates, caps refunds at what was paid minus refunds paid **or waiting**, and accepts "refunded" only with a preimage that hashes to the refund invoice | `refunds.ts`, `npm run refund` | ✓ |
+| 17 | A test wallet, demo switch, spend-capable connection or world-readable `.env` reaches production | `npm run preflight` checks all of them, makes a 1-sat invoice to confirm the network, and exits 1 on any failure | `preflight.ts` | ✓ |
+| 18 | The server, `reconcile` and the refund tool overwrite each other's changes (a slow reconcile erasing a refund) | Every change is made with `Store.update()`: take a lock file, read the latest copy, change it, write it atomically | `store-file.ts`, `checkout.ts` | ✓ |
+| 19 | One refund payment "proves" refunds on two orders, or a shop invoice is passed off as a buyer's | Refund invoices are checked against every order's invoice and every recorded refund | `refunds.ts` | ✓ |
+
+"✓" means covered by `npm run selftest` (32 offline tests, run in CI on every push) or `npm run e2e`.
 
 ## Known gaps
-- **Refunds are manual** (the vendor pays the buyer back from their own wallet). Module 6 adds refund states.
+- **Refunds run from the command line** on the server. The vendor pays them from their own wallet by design; a friendlier admin page needs a login, which isn't built.
+- **The file store is for one small shop.** Changes take a lock file, so processes don't overwrite each other, but every request reads the whole file. Use a database beyond that.
 - **NWC depends on Nostr relays.** If the relay is down, checkout shows "payment service is busy" and the buyer can retry. The vendor can run their own relay or use phoenixd.
 - **In-memory rate limiting** resets on restart and doesn't share state across servers. Put a reverse proxy limit in front for real traffic.
 - **No HTTPS in the demo** (localhost). A real deployment must use HTTPS: Web Crypto and clipboard access need it, and the NWC string must never cross plain HTTP.

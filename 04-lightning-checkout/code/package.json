@@ -2,7 +2,7 @@
   "name": "naija-checkout",
   "version": "0.1.0",
   "private": true,
-  "description": "Modules 4-5 of Build on Bitcoin, Naija: a drop-in Lightning checkout with naira prices, QR, WebLN/NWC and receipts",
+  "description": "Modules 4-6 of Build on Bitcoin, Naija: a drop-in Lightning checkout with naira prices, QR, WebLN/NWC, receipts, refunds and reconciliation",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -14,7 +14,11 @@
     "selftest": "tsx --test test/*.test.ts",
     "e2e": "tsx scripts/e2e.ts",
     "pay": "tsx scripts/pay.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "budget": "tsx scripts/build.ts --budget",
+    "preflight": "tsx scripts/preflight.ts",
+    "reconcile": "tsx scripts/reconcile.ts",
+    "refund": "tsx scripts/refund.ts"
   },
   "dependencies": {
     "@getalby/sdk": "9.0.0"

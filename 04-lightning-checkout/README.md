@@ -33,7 +33,7 @@ Open the shop on your phone or in a narrow browser window. Add a couple of items
 
 Two more checks:
 ```bash
-npm run selftest      # 16 offline tests: pricing, rates, expiry, fake-payment detection, HTTP limits
+npm run selftest      # 32 offline tests: pricing, rates, expiry, fake-payment detection, HTTP limits, refunds (module 6)
 npm run e2e           # live: create an order, pay it over NWC, wait for "paid", verify the proof
 ```
 NWC talks through public Nostr relays. If a step times out once, run it again.
@@ -93,7 +93,7 @@ In the page:
 1. The vendor installs a Lightning wallet that supports NWC (for example Alby Hub or Coinos) and creates a connection with **only** "create invoices" and "look up invoices". The kit refuses a connection that can send money.
 2. Put that connection string in `.env` on the server as `MERCHANT_NWC_URL`. Delete `ALLOW_SPEND_PERMISSIONS`, `DEMO_MODE` and `BUYER_TEST_NWC_URL`.
 3. Serve the site over HTTPS. Keep the security headers from `src/demo/server.ts`.
-4. Test with a ₦200 item before you announce it.
+4. Run `npm run preflight` ([module 6](../06-shipping-safely/)), then test with a ₦200 item before you announce it.
 
 ## Built for Nigerian phones and data
 - **The shop page is about 15 KB gzipped** (HTML, CSS and JavaScript, measured by `npm run build`). The static live demo is bigger (about 52 KB) because the server part and the NWC library ride along in the page. No web fonts, no images, no framework. The NWC code (38 KB) only downloads if the buyer chooses NWC.
@@ -105,7 +105,7 @@ In the page:
 Read [SECURITY.md](SECURITY.md) for the full threat model. In short: no custody, receive-only wallet permissions, secrets only on the server, server-side prices and payment checks, preimage verification, strict Content Security Policy, request limits, and no personal data collected or logged.
 
 ## Constraints (what this module doesn't do yet)
-- **No automatic refunds.** Lightning has no "reverse payment". To refund, the vendor asks the buyer for an invoice and pays it from their wallet. Module 6 covers payment states and refunds properly.
+- **Refunds are paid by the vendor, not the kit.** Lightning has no "reverse payment". The buyer sends an invoice and the vendor pays it from their own wallet; [module 6](../06-shipping-safely/) adds `npm run refund` to check and record it, `npm run reconcile` for payments nobody saw, and `npm run preflight` before mainnet.
 - **One order store file.** Fine for one small shop. Use a real database for anything bigger.
 - **The phoenixd backend** is written against phoenixd's documented API and tested against a mock server, not yet against a live node.
 - **Rates differ between sources.** CoinGecko and Yadio can be a few percent apart. The receipt always shows which rate and source were used.

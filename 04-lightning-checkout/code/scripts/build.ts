@@ -17,3 +17,14 @@ for (const f of ["public/dist/shop.js", "public/shop.css", "public/naija-checkou
   statSync(f);
   console.log(`  ${f.padEnd(26)} ${kb(f)}${f.includes("nwc") ? "  (only loaded if the buyer picks NWC)" : ""}`);
 }
+
+// Page-weight budget: what a buyer's phone downloads to open the shop.
+// `npm run budget` fails the build (and CI) if it grows past 20 KB gzipped.
+const SHOP_PAGE = ["public/dist/shop.js", "public/shop.css", "public/naija-checkout.css", "public/index.html"];
+const BUDGET_KB = 20;
+const total = SHOP_PAGE.reduce((s, f) => s + gzipSync(readFileSync(f)).length, 0) / 1024;
+console.log(`  shop page total           ${total.toFixed(1)} KB gzipped (budget ${BUDGET_KB} KB)`);
+if (process.argv.includes("--budget") && total > BUDGET_KB) {
+  console.error(`Shop page is ${total.toFixed(1)} KB gzipped, over the ${BUDGET_KB} KB budget.`);
+  process.exit(1);
+}

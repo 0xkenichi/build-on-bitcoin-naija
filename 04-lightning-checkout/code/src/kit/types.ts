@@ -48,6 +48,27 @@ export interface Order {
   /** true when the wallet returned a preimage whose SHA-256 is the invoice's payment hash */
   proofVerified?: boolean;
   paidAt?: number; // unix ms
+  /** The money arrived after the order was marked expired (module 6: reconcile).
+   *  Honour the order or refund it: the buyer has paid either way. */
+  paidAfterExpiry?: boolean;
+  /** Vendor-side only. Never sent to the browser. */
+  refunds?: Refund[];
+}
+
+/** A refund the vendor pays from their own wallet app (module 6).
+ *  The kit never pays it: the shop's wallet connection can't spend. */
+export interface Refund {
+  id: string;
+  createdAt: number; // unix ms
+  /** The buyer's own invoice for the refund amount. */
+  bolt11: string;
+  paymentHash: string;
+  sats: number;
+  reason: string;
+  status: "awaiting_vendor" | "refunded" | "cancelled";
+  /** Set when the vendor pastes the preimage their wallet showed after paying. */
+  preimage?: string;
+  refundedAt?: number; // unix ms
 }
 
 /** What the browser is allowed to see. Same as Order today, but kept separate

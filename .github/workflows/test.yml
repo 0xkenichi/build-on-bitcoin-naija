@@ -1,0 +1,53 @@
+# Runs every offline test on every push and pull request. No wallets, no secrets:
+# the tests use a fake Lightning backend and signet keys made on the fly.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  module-1:
+    name: Module 1 (signet)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    defaults:
+      run:
+        working-directory: 01-bitcoin-for-web-devs/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: 01-bitcoin-for-web-devs/code/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run selftest
+
+  checkout-kit:
+    name: Naija Checkout (modules 4-6)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    defaults:
+      run:
+        working-directory: 04-lightning-checkout/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: 04-lightning-checkout/code/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run selftest
+      # Fails if the shop page a buyer downloads grows past 20 KB gzipped.
+      - run: npm run budget
