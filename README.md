@@ -66,7 +66,7 @@ Two hands-on build sessions in Lagos are planned, one at the University of Lagos
 ## Status
 - **Module 1:** guide, working code and an offline self-test in [`01-bitcoin-for-web-devs`](01-bitcoin-for-web-devs/). Video next.
 - **Modules 4–5:** guide, the Naija Checkout kit, a demo shop and a live end-to-end test, built for the Dakar Bitcoin Hack 2026.
-- **Module 6:** guide, reconciliation, refunds without custody and a pre-mainnet check, in [`06-shipping-safely`](06-shipping-safely/). 32 offline tests run in CI on every push.
+- **Module 6:** guide, reconciliation, refunds without custody and a pre-mainnet check, in [`06-shipping-safely`](06-shipping-safely/). 32 offline tests, with a CI workflow ready in `.github/workflows`.
 - **Modules 2 and 3** follow, with progress posted here every month.
 
 ## Run module 1

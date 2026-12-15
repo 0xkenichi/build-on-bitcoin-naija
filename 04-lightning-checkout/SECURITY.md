@@ -34,7 +34,7 @@
 | 18 | The server, `reconcile` and the refund tool overwrite each other's changes (a slow reconcile erasing a refund) | Every change is made with `Store.update()`: take a lock file, read the latest copy, change it, write it atomically | `store-file.ts`, `checkout.ts` | ✓ |
 | 19 | One refund payment "proves" refunds on two orders, or a shop invoice is passed off as a buyer's | Refund invoices are checked against every order's invoice and every recorded refund | `refunds.ts` | ✓ |
 
-"✓" means covered by `npm run selftest` (32 offline tests, run in CI on every push) or `npm run e2e`.
+"✓" means covered by `npm run selftest` (32 offline tests; a CI workflow is in `.github/workflows`) or `npm run e2e`.
 
 ## Known gaps
 - **Refunds run from the command line** on the server. The vendor pays them from their own wallet by design; a friendlier admin page needs a login, which isn't built.
